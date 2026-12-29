@@ -55,13 +55,15 @@ function InkParticles({
   count,
   visible,
   reducedMotion,
-  mouse
+  mouse,
+  color
 }: {
   character: string;
   count: number;
   visible: boolean;
   reducedMotion: boolean;
   mouse: MutableRefObject<THREE.Vector2>;
+  color: string;
 }) {
   const pointsRef = useRef<THREE.Points>(null);
   const { invalidate } = useThree();
@@ -113,7 +115,7 @@ function InkParticles({
         <bufferAttribute attach="attributes-position" args={[current, 3]} />
       </bufferGeometry>
       <pointsMaterial
-        color="#1F2A5C"
+        color={color}
         size={count > 1200 ? 0.026 : 0.035}
         sizeAttenuation
         transparent
@@ -146,6 +148,15 @@ export function ParticleScene({ level }: { level: Level }) {
   const [isInView, setIsInView] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [isSmall, setIsSmall] = useState(false);
+  const [isDark, setIsDark] = useState(false);
+
+  useEffect(() => {
+    const updateTheme = () => setIsDark(document.documentElement.classList.contains("dark"));
+    updateTheme();
+    const observer = new MutationObserver(updateTheme);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const element = containerRef.current;
@@ -214,6 +225,7 @@ export function ParticleScene({ level }: { level: Level }) {
               visible={isInView}
               reducedMotion={reducedMotion}
               mouse={mouse}
+              color={isDark ? "#DCE5F4" : "#16336B"}
             />
           </Suspense>
         </Canvas>

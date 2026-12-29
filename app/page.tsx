@@ -1,6 +1,7 @@
 import { siteContent } from "@/content";
 import { ContactForm } from "@/components/contact-form";
 import { HeroVisual } from "@/components/hero-visual";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const sectionMarker = "section-marker";
 
@@ -66,6 +67,7 @@ export default function Home() {
         <a className="header-contact" href="#contact">
           {siteContent.headerContactLabel} <span aria-hidden="true">↗</span>
         </a>
+        <ThemeToggle />
       </header>
 
       <section className="hero notebook-grid" id="home">

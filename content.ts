@@ -39,6 +39,11 @@ export const siteContent = {
     { label: "Contact", href: "#contact" }
   ],
   headerContactLabel: "Say hello",
+  theme: {
+    toggleLabel: "Toggle color theme",
+    switchToLight: "Switch to light mode",
+    switchToDark: "Switch to dark mode"
+  },
   hero: {
     eyebrow: "YOUR JAPANESE JOURNEY STARTS HERE",
     description:
